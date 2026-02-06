@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Deeksha ❤️</title>
+
+  <!-- Handwritten Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff6f91, #ff9a9e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Dancing Script', cursive;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .envelope {
+      width: 100%;
+      max-width: 320px;
+      height: 200px;
+      background: #fff;
+      position: relative;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .flap {
+      position: absolute;
+      inset: 0;
+      background: #e63946;
+      clip-path: polygon(0 0, 100% 0, 50% 65%);
+      transform-origin: top;
+      transition: transform 1s ease;
+      z-index: 3;
+    }
+
+    .letter {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fffafc;
+  padding: 22px;
+  text-align: center;
+  transition: bottom 1.2s ease;
+  z-index: 2;
+
+  /* NEW */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+    .letter h1 {
+      color: #e63946;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .letter p {
+      color: #444;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .open .letter {
+      bottom: 0;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: -38px;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: rgba(255,255,255,0.75);
+      animation: float 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); opacity: 0; }
+      to { transform: translateY(-10vh); opacity: 1; }
+    }
+
+    /* Mobile enhancement */
+    @media (max-width: 480px) {
+      .letter h1 {
+        font-size: 26px;
+      }
+      .letter p {
+        font-size: 17px;
+      }
+    }
+    @media (max-width: 480px) {
+  .envelope {
+    height: 240px;
+  }
+
+  .letter p {
+    font-size: 18px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+
+    <div class="letter">
+      <h1>Happy Valentine’s Day ❤️</h1>
+      <img
+  src="https://drive.google.com/drive/folders/1mQWbtWrT76fapfLujyNaWWTMqJI1FKFe"
+  alt="Us ❤️"
+  class="love-photo"
+/>
+      <p>
+        My Deeksha,<br><br>
+        Loving you feels like poetry written by the heart.
+        You turn ordinary moments into beautiful memories.
+        With you, life feels softer, warmer, and endlessly sweet.<br><br>
+        Forever yours 💕
+      </p>
+    </div>
+
+    <div class="hint">Tap to open 💌</div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b94f61d1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function openLetter() {
+      document.querySelector('.envelope').classList.add('open');
+      document.getElementById('music').play();
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
